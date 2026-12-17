@@ -20,8 +20,8 @@ for book in books:
   stock = book.find("p", class_="in stockavailability")
   #genre = book.find("span")
   #description = book.find("span") 
-  print(book)
- 
+  print(book.text)
+  
 
 
   
