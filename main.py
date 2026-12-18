@@ -3,29 +3,38 @@ from bs4 import BeautifulSoup
 
 headers = {"User-Agent": "Mozilla/5.0"}
 
-response = requests.get("https://books.toscrape.com", headers=headers)
+for x in range(1, 51):
+  response = requests.get(f"https://books.toscrape.com/catalogue/page-{x}.html", headers=headers)
+  soup = BeautifulSoup(response.text, "html.parser")
+  books = soup.find_all("li", class_="col-xs-6 col-sm-4 col-md-3 col-lg-3")
 
-print(response.status_code)
+  for book in books:
+    URLbook = book.h3.a["href"]
+    inside_response = requests.get(f"https://books.toscrape.com/catalogue/{URLbook}", headers=headers)
+    inside_soup = BeautifulSoup(inside_response.text, "html.parser")
+    inside_books = inside_soup.find_all("div", class_="page_inner")
+    
+    genre = inside_soup.select_one("ul.breadcrumb li:nth-of-type(3)")
+    title = inside_soup.select_one("ul.breadcrumb li:nth-of-type(4)")
+    URLimage = inside_soup.select_one(".item.active img")
+    price = inside_soup.find("p", class_="price_color")
+    stock = inside_soup.find("p", class_="instock availability")
+    description = inside_soup.select_one("#product_description + p")
 
-soup = BeautifulSoup(response.text, "html.parser")
+    
 
-books = soup.find_all("article", class_="product_pod")
 
-for book in books:
-  URLbook = book.find("a", class_="href")
-  URLimage = book.find("a", class_="thumbnail")
-  rate = book.find("p", class_="star-rating")
-  title = book.find("a", class_="title")
-  price = book.find("p", class_="price_color")
-  stock = book.find("p", class_="in stockavailability")
-  #genre = book.find("span")
-  #description = book.find("span") 
-  print(book.text)
+    
+
+
+
+
+
+
+
   
 
 
-  
 
   
-
 
