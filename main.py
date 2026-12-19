@@ -1,5 +1,7 @@
 import requests
 from bs4 import BeautifulSoup
+import time
+import random
 
 headers = {"User-Agent": "Mozilla/5.0"}
 
@@ -26,10 +28,15 @@ for x in range(1, 51):
         except (AttributeError, TypeError, KeyError, requests.RequestException) as error:
            print(f"Error in book processing: {error}")
            continue
+        finally:
+           time.sleep(random.uniform(1, 3))
         
     except requests.RequestException as error:
        print(f"Page:{x} Error: {error}")
        continue
+    finally:
+       time.sleep(random.uniform(1, 3))
+    
 
     
 
