@@ -27,6 +27,9 @@ def extract_book_details(book_urls):
       if book_soup is None:
          continue
 
+      description_tag = book_soup.select_one("#product_description + p")
+      description = description_tag.text.strip() if description_tag else None
+      
       try:
          books_data.append({
             "book_url": book_url,
@@ -35,7 +38,7 @@ def extract_book_details(book_urls):
             "image_url": book_soup.select_one(".item.active img")["src"],
             "price": book_soup.find("p", class_="price_color").text.strip(),
             "stock": book_soup.find("p", class_="instock availability").text.strip(),
-            "description": book_soup.select_one("#product_description + p").text.strip(),
+            "description": description,
          })
          print(f"{len(books_data)}/{len(book_urls)} books")
       except (AttributeError, TypeError, KeyError) as error:

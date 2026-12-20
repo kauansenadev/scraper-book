@@ -20,7 +20,7 @@ def fetch_soup(url, max_attempts=3):
       try:
          response = requests.get(url, headers=HEADERS, timeout=10)
          response.raise_for_status()
-         time.sleep(random.uniform(1, 3))
+         time.sleep(random.uniform(0.2, 0.5))
          return BeautifulSoup(response.text, "html.parser")
       except requests.RequestException as error:
          print(f"Error in {url} (attempt {attempt + 1}/{max_attempts}): {error}")
