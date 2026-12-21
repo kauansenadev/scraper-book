@@ -1,4 +1,4 @@
-from database.db import create_table, save_books
+from database.database import create_table, save_books
 from scraper.extract import extract_book_urls, extract_book_details
 
 def main():

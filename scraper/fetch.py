@@ -6,14 +6,6 @@ from bs4 import BeautifulSoup
 
 from config import HEADERS
 
-import random
-import time
-
-import requests
-from bs4 import BeautifulSoup
-
-from config import HEADERS
-
 
 def fetch_soup(url, max_attempts=3):
    for attempt in range(max_attempts):

@@ -1,5 +1,7 @@
 import sqlite3
 
+from config import DB_NAME
+
 DB_NAME = "library.db"
 
 def create_table():
@@ -17,6 +19,7 @@ def create_table():
           description TEXT
       )
    """)
+
 
 def save_books(books_data):
   with sqlite3.connect(DB_NAME) as connection:
