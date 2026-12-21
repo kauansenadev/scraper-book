@@ -1,6 +1,8 @@
-from config import BASE_URL, MAX_PAGES
-from scraper.fetch import fetch_soup
 
+BASE_URL = "https://books.toscrape.com/catalogue/"
+MAX_PAGES = 50
+
+from scraper.fetch import fetch_soup
 
 def extract_book_urls():
    book_urls = []

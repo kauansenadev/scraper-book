@@ -4,7 +4,7 @@ import time
 import requests
 from bs4 import BeautifulSoup
 
-from config import HEADERS
+HEADERS = {"User-Agent": "Mozilla/5.0"}
 
 
 def fetch_soup(url, max_attempts=3):

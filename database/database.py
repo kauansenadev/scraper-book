@@ -1,8 +1,6 @@
 import sqlite3
 
-from config import DB_NAME
-
-DB_NAME = "library.db"
+DB_NAME = "library.py"
 
 def create_table():
   with sqlite3.connect(DB_NAME) as connection:
